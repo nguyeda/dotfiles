@@ -10,6 +10,7 @@ config-version = 2
 # Entries run in sequence, so a failing one doesn't stop the rest.
 after-startup-command = [
     'move-workspace-to-monitor --workspace C secondary',
+    'move-workspace-to-monitor --workspace G secondary',
     'move-workspace-to-monitor --workspace I secondary',
     'move-workspace-to-monitor --workspace M secondary',
     'move-workspace-to-monitor --workspace O secondary',
@@ -52,7 +53,7 @@ automatically-unhide-macos-hidden-apps = false
 # Persistent workspaces stay alive even when they contain no windows.
 # Only available since config-version = 2
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9",
-                         "C", "E", "I", "M", "O", "S", "T", "W"]
+                         "C", "E", "G", "I", "M", "O", "S", "T", "W"]
 
 # A callback that runs every time binding mode changes
 on-mode-changed = []
@@ -69,6 +70,11 @@ on-window-detected = [
         run = 'move-node-to-workspace C',
     },
     { if = 'test %{app-bundle-id} = app.zen-browser.zen', run = 'move-node-to-workspace W' },
+    {
+        # Granola, plus the Google Meet Chrome PWA
+        if = 'test %{app-bundle-id} = com.granola.app || test %{app-bundle-id} = com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan',
+        run = 'move-node-to-workspace G',
+    },
     { if = 'test %{app-bundle-id} = com.linear', run = 'move-node-to-workspace I' },
     { if = 'test %{app-bundle-id} = com.apple.Music', run = 'move-node-to-workspace M' },
     { if = 'test %{app-bundle-id} = notion.id', run = 'move-node-to-workspace O' },
@@ -167,6 +173,7 @@ on-window-detected = [
     ctrl-alt-c = 'workspace C'  # Calendar & Toggl
     ctrl-alt-e = 'workspace E'  # Email (Mimestream)
     ctrl-alt-z = 'workspace W'  # Web browser (z = w on AZERTY)
+    ctrl-alt-g = 'workspace G'  # Granola & Google Meet
     ctrl-alt-i = 'workspace I'  # Linear (Issues)
     ctrl-alt-semicolon = 'workspace M'  # Music (semicolon = m on AZERTY)
     ctrl-alt-o = 'workspace O'  # Notion
@@ -190,6 +197,7 @@ on-window-detected = [
     ctrl-alt-shift-c = 'move-node-to-workspace --focus-follows-window C'
     ctrl-alt-shift-e = 'move-node-to-workspace --focus-follows-window E'
     ctrl-alt-shift-z = 'move-node-to-workspace --focus-follows-window W'
+    ctrl-alt-shift-g = 'move-node-to-workspace --focus-follows-window G'
     ctrl-alt-shift-i = 'move-node-to-workspace --focus-follows-window I'
     ctrl-alt-shift-semicolon = 'move-node-to-workspace --focus-follows-window M'
     ctrl-alt-shift-o = 'move-node-to-workspace --focus-follows-window O'
