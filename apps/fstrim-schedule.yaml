@@ -1,0 +1,16 @@
+id: fstrim-schedule
+description: Run fstrim monthly at 05:00 instead of weekly (root btrfs already uses discard=async)
+check: grep -qs 'OnCalendar=\*-\*-01 05:00:00' /etc/systemd/system/fstrim.timer.d/schedule.conf
+install:
+  linux:
+    script: |
+      sudo mkdir -p /etc/systemd/system/fstrim.timer.d
+      sudo tee /etc/systemd/system/fstrim.timer.d/schedule.conf >/dev/null <<'EOF'
+      [Timer]
+      OnCalendar=
+      OnCalendar=*-*-01 05:00:00
+      RandomizedDelaySec=0
+      Persistent=false
+      EOF
+      sudo systemctl daemon-reload
+      sudo systemctl enable fstrim.timer

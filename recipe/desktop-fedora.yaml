@@ -39,6 +39,7 @@ packages:
   - cursor
   - clamav
   - timeshift
+  - fstrim-schedule
   - syncthing
   - gnome-remote-desktop
   - gnome-shell-extension-appindicator
