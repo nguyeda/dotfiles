@@ -6,9 +6,10 @@ config-version = 2
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-# Named workspaces start on the secondary monitor (a no-op with one monitor) but stay movable.
+# Workspace 8 and the named workspaces start on the secondary monitor (a no-op with one monitor) but stay movable.
 # Entries run in sequence, so a failing one doesn't stop the rest.
 after-startup-command = [
+    'move-workspace-to-monitor --workspace 8 secondary',
     'move-workspace-to-monitor --workspace C secondary',
     'move-workspace-to-monitor --workspace G secondary',
     'move-workspace-to-monitor --workspace I secondary',
@@ -70,6 +71,7 @@ on-window-detected = [
         run = 'move-node-to-workspace C',
     },
     { if = 'test %{app-bundle-id} = app.zen-browser.zen', run = 'move-node-to-workspace W' },
+    { if = 'test %{app-bundle-id} = org.mozilla.firefox', run = 'move-node-to-workspace 8' },
     {
         # Granola, plus the Google Meet Chrome PWA
         if = 'test %{app-bundle-id} = com.granola.app || test %{app-bundle-id} = com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan',
