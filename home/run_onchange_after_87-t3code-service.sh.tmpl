@@ -17,6 +17,16 @@ systemctl --user daemon-reload
 systemctl --user restart t3code.service
 echo "[t3code] service restarted with drop-in applied"
 
+# Publish the loopback-only server on the tailnet as https://<host>.<tailnet>.ts.net.
+# Serve config persists in tailscaled; needs `sudo tailscale set --operator=$USER`.
+if command -v tailscale >/dev/null 2>&1; then
+    if tailscale serve --bg --https=443 'http://[::1]:3773' >/dev/null; then
+        echo "[t3code] tailscale serve: https :443 -> [::1]:3773"
+    else
+        echo "[t3code] tailscale serve failed; run 'sudo tailscale set --operator=$USER' and re-apply"
+    fi
+fi
+
 {{- else -}}
 echo "[t3code] role {{ .role }} does not run the T3 Code server; skipping"
 {{- end }}
