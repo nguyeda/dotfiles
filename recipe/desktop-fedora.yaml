@@ -36,10 +36,10 @@ packages:
   - updatecli
   - 1password-cli
   - code
-  - cursor
   - clamav
   - timeshift
   - fstrim-schedule
+  - grub-disable-os-prober
   - syncthing
   - gnome-remote-desktop
   - gnome-shell-extension-appindicator
