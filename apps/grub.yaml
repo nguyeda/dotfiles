@@ -1,0 +1,24 @@
+id: grub
+description: GRUB without os-prober (grub2-mount hangs on the Windows drive) plus a static Windows Boot Manager entry
+check: grep -qx 'GRUB_DISABLE_OS_PROBER=true' /etc/default/grub && sudo -n test -x /etc/grub.d/35_windows
+install:
+  fedora:
+    script: |
+      if grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub; then
+        sudo sed -i 's/^GRUB_DISABLE_OS_PROBER=.*/GRUB_DISABLE_OS_PROBER=true/' /etc/default/grub
+      else
+        echo 'GRUB_DISABLE_OS_PROBER=true' | sudo tee -a /etc/default/grub >/dev/null
+      fi
+      sudo tee /etc/grub.d/35_windows >/dev/null <<'EOF'
+      #!/bin/sh
+      cat <<'GRUB'
+      menuentry 'Windows Boot Manager' --class windows --class os {
+        insmod part_gpt
+        insmod fat
+        search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+        chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+      }
+      GRUB
+      EOF
+      sudo chmod 755 /etc/grub.d/35_windows
+      sudo grub2-mkconfig -o /etc/grub2.cfg

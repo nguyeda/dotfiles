@@ -39,7 +39,7 @@ packages:
   - clamav
   - timeshift
   - fstrim-schedule
-  - grub-disable-os-prober
+  - grub
   - syncthing
   - gnome-remote-desktop
   - gnome-shell-extension-appindicator
