@@ -25,10 +25,6 @@
                 "@upstash/context7-mcp"
             ]
         },
-        "linear": {
-            "type": "remote",
-            "url": "https://mcp.linear.app/mcp"
-        },
         "cubic": {
             "type": "remote",
             "url": "https://www.cubic.dev/api/mcp",

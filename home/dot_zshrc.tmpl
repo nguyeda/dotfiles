@@ -21,7 +21,6 @@ alias vi="nvim"
 alias ll="ls -l"
 alias la="ls -la"
 alias cc.legit='CLAUDE_CONFIG_DIR="$HOME/.claude.legit" claude'
-alias cc.dng='CLAUDE_CONFIG_DIR="$HOME/.claude.dng" claude'
 alias cx.legit='CODEX_HOME="$HOME/.codex.legit" codex'
 
 {{- if ne .role "devcontainer" }}
@@ -141,7 +140,7 @@ if (( $+functions[_otel_resource_attrs] )); then
 fi
 
 ##################################################################
-# context7 api key for the hosted MCP server (the context7 plugin substitutes
+# context7 api key for the hosted MCP server (the user-level context7 MCP entry substitutes
 # $CONTEXT7_API_KEY straight into its Authorization header). Read from the
 # context7 CLI's own credential store so no key lands in this repo.
 if [[ -z "$CONTEXT7_API_KEY" && -r "$HOME/.config/context7/credentials.json" ]] && command -v jq &> /dev/null; then
