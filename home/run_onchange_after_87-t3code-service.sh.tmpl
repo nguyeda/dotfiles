@@ -3,7 +3,7 @@
 # `t3 service install` (see apps/t3-cli.yaml), so this only reloads and
 # restarts; it never creates the service.
 #
-# drop-in hash: {{ include "dot_config/systemd/user/t3code.service.d/override.conf" | sha256sum }}
+# drop-in hash: {{ includeTemplate "dot_config/systemd/user/t3code.service.d/override.conf.tmpl" . | sha256sum }}
 set -euo pipefail
 
 {{ if or (eq .role "desktop-fedora") (eq .role "pi") -}}
@@ -17,7 +17,7 @@ systemctl --user daemon-reload
 systemctl --user restart t3code.service
 echo "[t3code] service restarted with drop-in applied"
 
-# Publish the loopback-only server on the tailnet as https://<host>.<tailnet>.ts.net.
+# Publish the server on the tailnet as https://<host>.<tailnet>.ts.net.
 # Serve config persists in tailscaled; needs `sudo tailscale set --operator=$USER`.
 if command -v tailscale >/dev/null 2>&1; then
     if tailscale serve --bg --https=443 'http://[::1]:3773' >/dev/null; then
