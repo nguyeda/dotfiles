@@ -37,18 +37,17 @@ t() {
 
 ##################################################################
 # zellij
-# `z legit` attaches to the session if it exists, else creates it.
+# Session names start with the lowercase short hostname: on host `mac`, `z legit`
+# opens `mac-legit` (so does `z mac-legit`) and bare `z` opens `mac-main`.
+# Attaches to the session if it exists, else creates it.
 # `attach --create` does the check-or-create atomically.
 z() {
   if [[ -n "$ZELLIJ" ]]; then
     echo "Already inside zellij session '$ZELLIJ_SESSION_NAME'." >&2
     return 1
   fi
-  if [[ -n "$1" ]]; then
-    zellij attach --create "$1"
-  else
-    zellij attach --create main
-  fi
+  local host=${(L)HOST%%.*}
+  zellij attach --create "$host-${${1:-main}#$host-}"
 }
 {{- end }}
 
