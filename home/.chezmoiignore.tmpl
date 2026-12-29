@@ -1,9 +1,6 @@
 {{/* macOS window-manager / hotkey daemon — only on desktop-mac */}}
 {{- if ne .role "desktop-mac" }}
-.yabairc
-.skhdrc
 .config/aerospace
-.config/yabai
 {{- end }}
 
 {{/* Server / minimal roles: no GUI terminal */}}
@@ -41,9 +38,9 @@ run_onchange_after_87-t3code-service.sh
 
 {{/* Keybase on GNOME: start visible, reopen hidden window from the launcher */}}
 {{- if ne .role "desktop-fedora" }}
-.config/autostart/keybase_autostart.desktop
+.config/autostart
 .local/bin/keybase-open
-.local/share/applications/keybase.desktop
+.local/share/applications
 {{- end }}
 
 {{/* launchd is macOS-only; systemd units are not */}}
