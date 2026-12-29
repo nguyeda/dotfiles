@@ -13,6 +13,10 @@
 export VOLTA_HOME="$HOME/.volta"
 [[ -d $VOLTA_HOME/bin ]] && export PATH="$VOLTA_HOME/bin:$PATH"
 
+##################################################################
+# rust (rustup)
+[[ -f $HOME/.cargo/env ]] && . "$HOME/.cargo/env"
+
 {{- if or (eq .role "desktop-mac") (eq .role "desktop-fedora") }}
 
 ##################################################################
