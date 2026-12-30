@@ -1,0 +1,9 @@
+id: antigravity-cli
+description: Google Antigravity CLI (agy)
+check: command -v agy
+install:
+  macos:
+    casks: [antigravity-cli]
+  default:
+    script: |
+      curl -fsSL https://antigravity.google/cli/install.sh | bash

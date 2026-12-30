@@ -30,6 +30,7 @@ packages:
   - claude
   - opencode
   - codex
+  - antigravity-cli
   - t3-code
   - t3-cli
   - slack-cli
